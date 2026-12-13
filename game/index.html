@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner Tactics — a turn-based tactics game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32'%3E%3Cpath d='M4 2h24v20l-12 8L4 22z' fill='%238c2f24'/%3E%3Ccircle cx='16' cy='12' r='5' fill='%23e8b84b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>ASHEN BANNER</h1>
+        <p>turn-based tactics</p>
+      </div>
+    </div>
+    <div id="objective" role="status">
+      <span id="objective-label">Objective</span>
+      <span id="objective-text">Rout the enemy force</span>
+    </div>
+    <div id="turn-chip">
+      <span id="phase-label">Player Phase</span>
+      <span id="turn-label">Turn 1</span>
+    </div>
+    <div id="top-actions">
+      <button id="btn-help" class="chip-btn" title="How to play (H)">? Help</button>
+      <button id="btn-sound" class="chip-btn" title="Toggle sound (M)">Sound On</button>
+      <button id="btn-restart" class="chip-btn" title="Restart chapter (R)">Restart</button>
+      <button id="btn-end-turn" class="primary-btn" title="End turn (E)">End Turn ▸</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="768" height="576" aria-label="Tactics battlefield"></canvas>
+      <div id="phase-banner" class="hidden"><span id="phase-banner-text">PLAYER PHASE</span></div>
+      <div id="hint-bar"><span id="hint-text">Select a hero to see where they can move.</span></div>
+      <div id="action-menu" class="hidden" role="menu"></div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="unit-panel">
+        <h2 id="unit-panel-title">Unit</h2>
+        <div id="unit-card-empty">Hover or click a unit.<br>Blue tiles: move range.<br>Red tiles: attack range.</div>
+        <div id="unit-card" class="hidden">
+          <div id="unit-head">
+            <canvas id="unit-portrait" width="72" height="72"></canvas>
+            <div>
+              <div id="unit-name">—</div>
+              <div id="unit-class">—</div>
+              <div id="unit-side" class="tag">—</div>
+            </div>
+          </div>
+          <div id="hp-row">
+            <span>HP</span>
+            <div id="hp-bar"><div id="hp-fill"></div></div>
+            <span id="hp-text">0/0</span>
+          </div>
+          <dl id="unit-stats"></dl>
+          <div id="unit-ability"></div>
+          <div id="unit-status"></div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="forecast-panel">
+        <h2>Combat Forecast</h2>
+        <div id="forecast-body"></div>
+      </section>
+
+      <section class="panel" id="roster-panel">
+        <h2>Turn Order</h2>
+        <ol id="roster"></ol>
+      </section>
+
+      <section class="panel" id="log-panel">
+        <h2>Battle Log</h2>
+        <ul id="battle-log"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <div id="overlay-kicker">ASHEN BANNER TACTICS</div>
+      <h2 id="overlay-title">Title</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-stats" class="hidden"></div>
+      <div id="chapter-list" class="hidden"></div>
+      <div id="overlay-actions"></div>
+      <p id="overlay-foot"></p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
